@@ -6,8 +6,28 @@
     <title>销售六部 2026 实时战略看板 | 个人作战室</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <!-- Firebase V9 Modular SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getDatabase } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDzAZviiM-7KroCR-yAlxuv6HkvvK5XJXM",
+            authDomain: "war2026-a4ad1.firebaseapp.com",
+            databaseURL: "https://war2026-a4ad1-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "war2026-a4ad1",
+            storageBucket: "war2026-a4ad1.firebasestorage.app",
+            messagingSenderId: "839914281790",
+            appId: "1:839914281790:web:84661c7388c2e394d5ea6f",
+            measurementId: "G-NWNX54LX1Q"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        window.firebaseDB = database;
+        console.log('Firebase V9 initialized');
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -559,6 +579,7 @@
             .modal-content-sand { padding: 20px; margin: 10px; }
         }
     </style>
+<base target="_blank">
 <base target="_blank">
 <base target="_blank">
 </head>
@@ -1422,104 +1443,98 @@
                     <div class="flex justify-between items-center mb-2">
                         <span class="font-bold text-white">二月综合完成度</span>
                         <span class="text-3xl font-black text-purple-400" id="cathy-overall">--</span>
+          
+        <!-- 外出拜访分析模块（Cathy） -->
+        <div class="glass-panel rounded-2xl p-6 mb-6 slide-in">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fas fa-walking text-purple-400"></i>外出拜访分析 (2026年1-2月)
+                </h3>
+                <button onclick="showCathyVisitDetails()" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-white text-sm font-bold transition">
+                    <i class="fas fa-list mr-1"></i>查看外出详情
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 客户分类占比图 -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-400 mb-3">客户等级占比（按拜访次数）</h4>
+                    <div class="chart-container" style="height: 220px;">
+                        <canvas id="cathyTierChart"></canvas>
                     </div>
-                    <p class="text-xs text-slate-400">待提升：翰森樊香梅需Andrea协助约访；线索推进需加速；开票到账节奏跟进</p>
+                    <div class="grid grid-cols-3 gap-2 mt-4 text-center text-xs">
+                        <div class="p-2 bg-red-500/10 rounded border border-red-500/20">
+                            <div class="text-red-400 font-bold text-lg">10</div>
+                            <div class="text-slate-400">A类(53%)</div>
+                        </div>
+                        <div class="p-2 bg-orange-500/10 rounded border border-orange-500/20">
+                            <div class="text-orange-400 font-bold text-lg">7</div>
+                            <div class="text-slate-400">B类(22%)</div>
+                        </div>
+                        <div class="p-2 bg-yellow-500/10 rounded border border-yellow-500/20">
+                            <div class="text-yellow-400 font-bold text-lg">8</div>
+                            <div class="text-slate-400">C类(25%)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 统计摘要 -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold text-slate-400 mb-3">拜访统计摘要</h4>
+
+                    <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-slate-300 text-sm">总拜访次数</span>
+                            <span class="text-2xl font-bold text-white">32<span class="text-sm text-slate-500 ml-1">次</span></span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-slate-300 text-sm">涉及客户数</span>
+                            <span class="text-xl font-bold text-white">24<span class="text-sm text-slate-500 ml-1">家</span></span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300 text-sm">拜访时间跨度</span>
+                            <span class="text-white font-bold">1月8日 - 2月6日</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-500/10 rounded-xl p-4 border border-purple-500/20">
+                        <div class="text-xs text-purple-400 font-bold mb-2">核心客户攻坚</div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">翰森(A)</span>
+                                <span class="text-purple-400 font-bold">4次拜访</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">齐鲁(A)</span>
+                                <span class="text-purple-400 font-bold">4次拜访</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">亚盛(B)</span>
+                                <span class="text-orange-400 font-bold">3次拜访</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">张杨陪访</span>
+                                <span class="text-yellow-400 font-bold">8次协同</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-500/10 rounded-xl p-4 border border-blue-500/20">
+                        <div class="text-xs text-blue-400 font-bold mb-2">区域分布</div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">上海 15次</span>
+                            <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">北京 8次</span>
+                            <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">泰州 4次</span>
+                            <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">苏州 3次</span>
+                            <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">山东 2次</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        
-            <!-- 外出拜访分析模块 -->
-            <div class="glass-panel rounded-2xl p-6 mb-6 slide-in">
-                <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                        <i class="fas fa-walking text-green-400"></i>外出拜访分析 (1-2月)
-                    </h3>
-                    <button onclick="showCathyVisitDetails()" class="px-4 py-2 bg-green-600 hover:bg-green-500 rounded-lg text-white text-sm font-bold transition">
-                        <i class="fas fa-list mr-1"></i>查看外出详情
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- 客户分类占比图 -->
-                    <div>
-                        <h4 class="text-sm font-bold text-slate-400 mb-3">客户等级占比（按拜访次数）</h4>
-                        <div class="chart-container" style="height: 220px;">
-                            <canvas id="cathyTierChart"></canvas>
-                        </div>
-                        <div class="grid grid-cols-4 gap-2 mt-4 text-center text-xs">
-                            <div class="p-2 bg-red-500/10 rounded border border-red-500/20">
-                                <div class="text-red-400 font-bold text-lg">17</div>
-                                <div class="text-slate-400">A类(53%)</div>
-                            </div>
-                            <div class="p-2 bg-orange-500/10 rounded border border-orange-500/20">
-                                <div class="text-orange-400 font-bold text-lg">7</div>
-                                <div class="text-slate-400">B类(22%)</div>
-                            </div>
-                            <div class="p-2 bg-yellow-500/10 rounded border border-yellow-500/20">
-                                <div class="text-yellow-400 font-bold text-lg">8</div>
-                                <div class="text-slate-400">C类(25%)</div>
-                            </div>
-                            <div class="p-2 bg-blue-500/10 rounded border border-blue-500/20">
-                                <div class="text-blue-400 font-bold text-lg">0</div>
-                                <div class="text-slate-400">D类(0%)</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 统计摘要 -->
-                    <div class="space-y-4">
-                        <h4 class="text-sm font-bold text-slate-400 mb-3">拜访统计摘要</h4>
-
-                        <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-slate-300 text-sm">总拜访次数</span>
-                                <span class="text-2xl font-bold text-white">32<span class="text-sm text-slate-500 ml-1">次</span></span>
-                            </div>
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-slate-300 text-sm">涉及客户数</span>
-                                <span class="text-xl font-bold text-white">24<span class="text-sm text-slate-500 ml-1">家</span></span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-slate-300 text-sm">拜访时间跨度</span>
-                                <span class="text-white font-bold">1月8日 - 2月6日</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-blue-500/10 rounded-xl p-4 border border-blue-500/20">
-                            <div class="text-xs text-blue-400 font-bold mb-2">重点客户跟进情况</div>
-                            <div class="space-y-2 text-sm">
-                                <div class="flex justify-between">
-                                    <span class="text-slate-300">翰森(A)</span>
-                                    <span class="text-green-400 font-bold">3次拜访</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-300">齐鲁(A)</span>
-                                    <span class="text-green-400 font-bold">4次拜访</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-300">亚盛(A)</span>
-                                    <span class="text-yellow-400 font-bold">2次拜访</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-orange-500/10 rounded-xl p-4 border border-orange-500/20">
-                            <div class="text-xs text-orange-400 font-bold mb-2">区域分布</div>
-                            <div class="flex gap-2 flex-wrap">
-                                <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">上海 12次</span>
-                                <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">北京 9次</span>
-                                <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">山东 2次</span>
-                                <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">泰州 4次</span>
-                                <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">苏州 3次</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-purple-500/10 rounded-xl p-4 border border-purple-500/20">
-                            <div class="text-xs text-purple-400 font-bold mb-2">目标表客户占比</div>
-                            <div class="text-2xl font-bold text-white">75%<span class="text-sm text-slate-400 ml-2">24家中有18家为目标客户</span></div>
-                        </div>
-                    </div>
+                  </div>
+                    <p class="text-xs text-slate-400">待提升：翰森樊香梅需Andrea协助约访；线索推进需加速；开票到账节奏跟进</p>
                 </div>
             </div>
         </div>
@@ -1863,100 +1878,98 @@
                     <div class="flex justify-between items-center">
                         <span class="font-bold text-white">二月综合完成度</span>
                         <span class="text-3xl font-black text-orange-400" id="echo-overall">--</span>
+          
+        <!-- 外出拜访分析模块（Echo） -->
+        <div class="glass-panel rounded-2xl p-6 mb-6 slide-in">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fas fa-walking text-orange-400"></i>外出拜访分析 (2026年1月)
+                </h3>
+                <button onclick="showEchoVisitDetails()" class="px-4 py-2 bg-orange-600 hover:bg-orange-500 rounded-lg text-white text-sm font-bold transition">
+                    <i class="fas fa-list mr-1"></i>查看外出详情
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 客户分类占比图 -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-400 mb-3">客户等级占比（按拜访次数）</h4>
+                    <div class="chart-container" style="height: 220px;">
+                        <canvas id="echoTierChart"></canvas>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 mt-4 text-center text-xs">
+                        <div class="p-2 bg-red-500/10 rounded border border-red-500/20">
+                            <div class="text-red-400 font-bold text-lg">4</div>
+                            <div class="text-slate-400">A类(56%)</div>
+                        </div>
+                        <div class="p-2 bg-orange-500/10 rounded border border-orange-500/20">
+                            <div class="text-orange-400 font-bold text-lg">0</div>
+                            <div class="text-slate-400">B类(0%)</div>
+                        </div>
+                        <div class="p-2 bg-yellow-500/10 rounded border border-yellow-500/20">
+                            <div class="text-yellow-400 font-bold text-lg">6</div>
+                            <div class="text-slate-400">C类(44%)</div>
+                        </div>
+                        <div class="p-2 bg-blue-500/10 rounded border border-blue-500/20">
+                            <div class="text-blue-400 font-bold text-lg">0</div>
+                            <div class="text-slate-400">D类(0%)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 统计摘要 -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold text-slate-400 mb-3">拜访统计摘要</h4>
+
+                    <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-slate-300 text-sm">总拜访次数</span>
+                            <span class="text-2xl font-bold text-white">16<span class="text-sm text-slate-500 ml-1">次</span></span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-slate-300 text-sm">涉及客户数</span>
+                            <span class="text-xl font-bold text-white">10<span class="text-sm text-slate-500 ml-1">家</span></span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-300 text-sm">拜访时间跨度</span>
+                            <span class="text-white font-bold">1月6日 - 1月30日</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-orange-500/10 rounded-xl p-4 border border-orange-500/20">
+                        <div class="text-xs text-orange-400 font-bold mb-2">重点客户跟进情况</div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">贺维斯特(A)</span>
+                                <span class="text-orange-400 font-bold">3次拜访</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">艾力斯(A)</span>
+                                <span class="text-orange-400 font-bold">3次拜访</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">灵北(A)</span>
+                                <span class="text-orange-400 font-bold">2次拜访</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">步长药业(A)</span>
+                                <span class="text-yellow-400 font-bold">Andrea陪访</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-500/10 rounded-xl p-4 border border-blue-500/20">
+                        <div class="text-xs text-blue-400 font-bold mb-2">区域分布</div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">北京 9次</span>
+                            <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">上海 7次</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        
-            <!-- 外出拜访分析模块 -->
-            <div class="glass-panel rounded-2xl p-6 mb-6 slide-in">
-                <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                        <i class="fas fa-walking text-green-400"></i>外出拜访分析 (1-2月)
-                    </h3>
-                    <button onclick="showEchoVisitDetails()" class="px-4 py-2 bg-green-600 hover:bg-green-500 rounded-lg text-white text-sm font-bold transition">
-                        <i class="fas fa-list mr-1"></i>查看外出详情
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- 客户分类占比图 -->
-                    <div>
-                        <h4 class="text-sm font-bold text-slate-400 mb-3">客户等级占比（按拜访次数）</h4>
-                        <div class="chart-container" style="height: 220px;">
-                            <canvas id="echoTierChart"></canvas>
-                        </div>
-                        <div class="grid grid-cols-4 gap-2 mt-4 text-center text-xs">
-                            <div class="p-2 bg-red-500/10 rounded border border-red-500/20">
-                                <div class="text-red-400 font-bold text-lg">12</div>
-                                <div class="text-slate-400">A类(44%)</div>
-                            </div>
-                            <div class="p-2 bg-orange-500/10 rounded border border-orange-500/20">
-                                <div class="text-orange-400 font-bold text-lg">2</div>
-                                <div class="text-slate-400">B类(7%)</div>
-                            </div>
-                            <div class="p-2 bg-yellow-500/10 rounded border border-yellow-500/20">
-                                <div class="text-yellow-400 font-bold text-lg">13</div>
-                                <div class="text-slate-400">C类(48%)</div>
-                            </div>
-                            <div class="p-2 bg-blue-500/10 rounded border border-blue-500/20">
-                                <div class="text-blue-400 font-bold text-lg">0</div>
-                                <div class="text-slate-400">D类(0%)</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 统计摘要 -->
-                    <div class="space-y-4">
-                        <h4 class="text-sm font-bold text-slate-400 mb-3">拜访统计摘要</h4>
-
-                        <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-slate-300 text-sm">总拜访次数</span>
-                                <span class="text-2xl font-bold text-white">27<span class="text-sm text-slate-500 ml-1">次</span></span>
-                            </div>
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-slate-300 text-sm">涉及客户数</span>
-                                <span class="text-xl font-bold text-white">20<span class="text-sm text-slate-500 ml-1">家</span></span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-slate-300 text-sm">拜访时间跨度</span>
-                                <span class="text-white font-bold">1月6日 - 2月1日</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-blue-500/10 rounded-xl p-4 border border-blue-500/20">
-                            <div class="text-xs text-blue-400 font-bold mb-2">重点客户跟进情况</div>
-                            <div class="space-y-2 text-sm">
-                                <div class="flex justify-between">
-                                    <span class="text-slate-300">艾力斯(A)</span>
-                                    <span class="text-green-400 font-bold">5次拜访</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-300">贺维斯特(A)</span>
-                                    <span class="text-green-400 font-bold">4次拜访</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-300">灵北(A)</span>
-                                    <span class="text-yellow-400 font-bold">2次拜访</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-orange-500/10 rounded-xl p-4 border border-orange-500/20">
-                            <div class="text-xs text-orange-400 font-bold mb-2">区域分布</div>
-                            <div class="flex gap-2 flex-wrap">
-                                <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">上海 14次</span>
-                                <span class="px-2 py-1 bg-slate-800 rounded text-xs text-slate-300">北京 10次</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-purple-500/10 rounded-xl p-4 border border-purple-500/20">
-                            <div class="text-xs text-purple-400 font-bold mb-2">陪访情况</div>
-                            <div class="text-2xl font-bold text-white">4次<span class="text-sm text-slate-400 ml-2">Andrea协同拜访</span></div>
-                        </div>
-                    </div>
+                  </div>
                 </div>
             </div>
         </div>
@@ -2258,90 +2271,6 @@
 
     <script>
         // 外出作战规划数据
-
-        // Cathy外出拜访数据
-        const cathyVisitData = {
-            tiers: {
-                A: { count: 17, color: '#ef4444', label: 'A类', percentage: 53 },
-                B: { count: 7, color: '#f97316', label: 'B类', percentage: 22 },
-                C: { count: 8, color: '#eab308', label: 'C类', percentage: 25 },
-                D: { count: 0, color: '#3b82f6', label: 'D类', percentage: 0 }
-            },
-            visits: [
-                {date: '2026-01-08', company: '翰森', tier: 'A', city: '上海', contact: '解老师', type: '目标表客户'},
-                {date: '2026-01-08', company: '华海天衡', tier: 'C', city: '上海', contact: '魏老师', type: '非目标表客户', note: 'C新'},
-                {date: '2026-01-08', company: '凌意生物', tier: 'B', city: '上海', contact: '陈老师', type: '非目标表客户', note: 'B新'},
-                {date: '2026-01-09', company: '恒瑞', tier: 'A', city: '上海', contact: '冯总', type: '目标表客户'},
-                {date: '2026-01-11', company: '翰森', tier: 'A', city: '上海', contact: '李老师', type: '非目标表客户'},
-                {date: '2026-01-13', company: '绿叶', tier: 'B', city: '山东', contact: '谢，姜，郭', type: '目标表客户', with: '张杨'},
-                {date: '2026-01-14', company: '齐鲁', tier: 'A', city: '山东', contact: '冯，王', type: '目标表客户', with: '张杨'},
-                {date: '2026-01-15', company: '爱美客', tier: 'B', city: '北京', contact: '赵老师', type: '目标表客户', with: '张杨'},
-                {date: '2026-01-15', company: '元思生肽', tier: 'C', city: '北京', contact: '张总', type: '非目标表客户', note: 'C新'},
-                {date: '2026-01-15', company: '君信', tier: 'A', city: '北京', contact: '代总', type: '目标表客户'},
-                {date: '2026-01-15', company: '正大创新', tier: 'C', city: '北京', contact: '易老师', type: '非目标表客户'},
-                {date: '2026-01-16', company: '优锐', tier: 'B', city: '北京', contact: 'Cathy,Rosa', type: '目标表客户', with: '张杨'},
-                {date: '2026-01-16', company: '齐鲁', tier: 'A', city: '北京', contact: '程老师', type: '目标表客户'},
-                {date: '2026-01-16', company: '复星', tier: 'A', city: '北京', contact: '付老师', type: '目标表客户'},
-                {date: '2026-01-16', company: '齐鲁集团', tier: 'A', city: '北京', contact: '冯经理', type: '非目标表客户', with: '张杨'},
-                {date: '2026-01-19', company: '亚盛', tier: 'B', city: '泰州', contact: 'lizzy', type: '目标表客户', with: '张杨'},
-                {date: '2026-01-19', company: '泰康/迈威', tier: 'A', city: '泰州', contact: '刘经理', type: '目标表客户', with: '张杨'},
-                {date: '2026-01-19', company: '迈博太科', tier: 'C', city: '泰州', contact: '蒋老师', type: '非目标表客户', with: '张杨'},
-                {date: '2026-01-23', company: '东宝', tier: 'B', city: '泰州', contact: 'Jessie', type: '目标表客户'},
-                {date: '2026-02-03', company: '翰森', tier: 'A', city: '上海', contact: '曹老师', type: '目标表客户'},
-                {date: '2026-02-03', company: '和径', tier: 'C', city: '上海', contact: '曾总', type: '非目标表客户'},
-                {date: '2026-02-04', company: '亚盛', tier: 'A', city: '苏州', contact: '崔总', type: '目标表客户'},
-                {date: '2026-02-04', company: '艾博', tier: 'C', city: '苏州', contact: 'linda', type: '非目标表客户'},
-                {date: '2026-02-04', company: '普方', tier: 'B', city: '苏州', contact: 'mary', type: '非目标表客户'},
-                {date: '2026-02-05', company: '翰森', tier: 'A', city: '上海', contact: '尹经理', type: '目标表客户'},
-                {date: '2026-02-05', company: '齐鲁', tier: 'A', city: '上海', contact: '闫经理', type: '目标表客户'},
-                {date: '2026-02-05', company: 'CSI临床试验公司', tier: 'C', city: '上海', contact: '老板', type: '非目标表客户'},
-                {date: '2026-02-06', company: '迈威', tier: 'A', city: '上海', contact: '马博', type: '目标表客户'},
-                {date: '2026-02-06', company: '齐鲁', tier: 'A', city: '上海', contact: '周老师', type: '目标表客户'},
-                {date: '2026-02-06', company: '亚盛', tier: 'A', city: '上海', contact: '杨经理', type: '目标表客户'},
-                {date: '2026-02-06', company: '复红康合', tier: 'A', city: '上海', contact: '陈老师', type: '目标表客户'},
-                {date: '2026-02-06', company: '我武', tier: 'C', city: '上海', contact: '李总', type: '非目标表客户'}
-            ]
-        };
-
-        // Echo外出拜访数据
-        const echoVisitData = {
-            tiers: {
-                A: { count: 12, color: '#ef4444', label: 'A类', percentage: 44 },
-                B: { count: 2, color: '#f97316', label: 'B类', percentage: 7 },
-                C: { count: 13, color: '#eab308', label: 'C类', percentage: 48 },
-                D: { count: 0, color: '#3b82f6', label: 'D类', percentage: 0 }
-            },
-            visits: [
-                {date: '2026-01-06', company: '贺维斯特', tier: 'A', city: '上海', contact: '芭比', title: 'BD经理'},
-                {date: '2026-01-06', company: '艾力斯', tier: 'A', city: '上海', contact: '黄老师', title: '医学'},
-                {date: '2026-01-09', company: '谊安医疗', tier: 'C', city: '上海', contact: '采购研发用户', title: '经理'},
-                {date: '2026-01-15', company: '擎科', tier: 'C', city: '上海', contact: '许老师', title: 'IT经理'},
-                {date: '2026-01-15', company: '赛诺微', tier: 'C', city: '北京', contact: '赵老师', title: '注册经理'},
-                {date: '2026-01-15', company: '艾力斯', tier: 'A', city: '北京', contact: '曹胜男', title: 'PM', with: 'Andrea'},
-                {date: '2026-01-15', company: '北京纽创', tier: 'C', city: '北京', contact: 'Sally', title: '负责人', with: 'Andrea'},
-                {date: '2026-01-15', company: '灵北', tier: 'A', city: '北京', contact: '赵晓宇', title: '注册经理', with: 'Andrea'},
-                {date: '2026-01-15', company: '贺维斯特', tier: 'A', city: '北京', contact: '李老师', title: '注册经理'},
-                {date: '2026-01-16', company: '悦康', tier: 'C', city: '北京', contact: '赵静', title: '项目经理'},
-                {date: '2026-01-16', company: '灵北', tier: 'A', city: '北京', contact: 'Irene', title: '注册经理'},
-                {date: '2026-01-16', company: '谊安医疗', tier: 'C', city: '北京', contact: '贺海琴', title: '研发经理'},
-                {date: '2026-01-16', company: '步长药业', tier: 'A', city: '北京', contact: '商博', title: '研究院副院长', with: 'Andrea'},
-                {date: '2026-01-22', company: '科志康', tier: 'C', city: '上海', contact: '高邈', title: '商务经理'},
-                {date: '2026-01-28', company: '贺维斯特', tier: 'A', city: '上海', contact: 'Yating', title: 'RA经理'},
-                {date: '2026-01-30', company: '艾力斯', tier: 'A', city: '上海', contact: '黄老师/Taylor', title: '经理'},
-                {date: '2026-02-01', company: 'NEWCO', tier: 'C', city: '上海', contact: '-', title: ''},
-                {date: '2026-02-01', company: '瑞斯威克', tier: 'C', city: '上海', contact: '-', title: ''},
-                {date: '2026-02-01', company: '辐联', tier: 'C', city: '上海', contact: '-', title: ''},
-                {date: '2026-02-01', company: '好克医疗', tier: 'C', city: '上海', contact: '-', title: ''},
-                {date: '2026-02-01', company: '好克光电', tier: 'C', city: '上海', contact: '-', title: ''},
-                {date: '2026-02-01', company: '和正医药', tier: 'C', city: '上海', contact: '-', title: ''},
-                {date: '2026-02-01', company: '天机济世', tier: 'B', city: '上海', contact: '-', title: ''},
-                {date: '2026-02-01', company: '艾力斯', tier: 'A', city: '上海', contact: '-', title: ''},
-                {date: '2026-02-01', company: '贺维斯特', tier: 'A', city: '上海', contact: '-', title: ''},
-                {date: '2026-02-01', company: '赛默飞', tier: 'B', city: '上海', contact: '-', title: ''},
-                {date: '2026-02-01', company: '艾力斯', tier: 'A', city: '上海', contact: '-', title: ''}
-            ]
-        };
-
         const visitPlanData = {
             'A+': {
                 total: 30,
@@ -2549,182 +2478,6 @@
             modal.classList.add('active');
         }
 
-        
-        let cathyTierChart = null;
-        let echoTierChart = null;
-
-        // 初始化Cathy客户分类图表
-        function initCathyTierChart() {
-            const ctx = document.getElementById('cathyTierChart');
-            if (!ctx) return;
-
-            if (cathyTierChart) {
-                cathyTierChart.destroy();
-            }
-
-            cathyTierChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['A类(53%)', 'B类(22%)', 'C类(25%)', 'D类(0%)'],
-                    datasets: [{
-                        data: [17, 7, 8, 0],
-                        backgroundColor: ['#ef4444', '#f97316', '#eab308', '#3b82f6'],
-                        borderWidth: 0,
-                        hoverOffset: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                color: '#94a3b8',
-                                padding: 10,
-                                font: { size: 11 }
-                            }
-                        }
-                    },
-                    cutout: '65%'
-                }
-            });
-        }
-
-        // 初始化Echo客户分类图表
-        function initEchoTierChart() {
-            const ctx = document.getElementById('echoTierChart');
-            if (!ctx) return;
-
-            if (echoTierChart) {
-                echoTierChart.destroy();
-            }
-
-            echoTierChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['A类(44%)', 'B类(7%)', 'C类(48%)', 'D类(0%)'],
-                    datasets: [{
-                        data: [12, 2, 13, 0],
-                        backgroundColor: ['#ef4444', '#f97316', '#eab308', '#3b82f6'],
-                        borderWidth: 0,
-                        hoverOffset: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                color: '#94a3b8',
-                                padding: 10,
-                                font: { size: 11 }
-                            }
-                        }
-                    },
-                    cutout: '65%'
-                }
-            });
-        }
-
-        // 显示Cathy外出拜访详情
-        function showCathyVisitDetails() {
-            const modal = document.getElementById('modalSand');
-            const title = document.getElementById('modalSandTitle');
-            const body = document.getElementById('modalSandBody');
-
-            title.textContent = 'Cathy 外出拜访详情 (2026年1-2月)';
-
-            let content = '<div class="mb-4 text-sm text-slate-400">共32次拜访，涉及24家客户</div>';
-            content += '<div class="visit-detail-list"><div class="detail-grid" style="grid-template-columns: 80px 100px 60px 80px 100px 1fr;">';
-            content += '<div class="grid-header">日期</div><div class="grid-header">客户</div><div class="grid-header">等级</div><div class="grid-header">城市</div><div class="grid-header">类型</div><div class="grid-header">拜访内容</div>';
-
-            cathyVisitData.visits.forEach(visit => {
-                const tierColor = {
-                    'A': 'text-red-400',
-                    'B': 'text-orange-400',
-                    'C': 'text-yellow-400',
-                    'D': 'text-blue-400'
-                }[visit.tier];
-
-                const withTag = visit.with ? '<span class="ml-1 text-xs bg-purple-500/20 text-purple-400 px-1 rounded">陪</span>' : '';
-                const typeClass = visit.type === '目标表客户' ? 'text-green-400' : 'text-slate-400';
-
-                content += `<div class="grid-row text-xs">
-                    <div class="text-slate-400">${visit.date.slice(5)}</div>
-                    <div class="font-bold text-white">${visit.company}${withTag}</div>
-                    <div class="${tierColor} font-bold">${visit.tier}</div>
-                    <div class="text-slate-400">${visit.city}</div>
-                    <div class="${typeClass}">${visit.type}</div>
-                    <div class="text-slate-300 truncate" title="${visit.contact} ${visit.title}">${visit.contact} ${visit.title}</div>
-                </div>`;
-            });
-
-            content += '</div></div>';
-
-            content += `<div class="mt-6 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
-                <div class="text-sm font-bold text-white mb-2">客户结构分析</div>
-                <div class="text-xs text-slate-400 space-y-1">
-                    <div>• A类客户17次(53%)，重点：翰森(3次)、齐鲁(4次)、恒瑞、复星等</div>
-                    <div>• B类客户7次(22%)，重点：绿叶、爱美客、优锐、亚盛、东宝等</div>
-                    <div>• C类客户8次(25%)，多为新客户开发和新线索挖掘</div>
-                    <div>• 目标表客户占比75%，客户质量高，聚焦核心客户</div>
-                </div>
-            </div>`;
-
-            body.innerHTML = content;
-            modal.classList.add('active');
-        }
-
-        // 显示Echo外出拜访详情
-        function showEchoVisitDetails() {
-            const modal = document.getElementById('modalSand');
-            const title = document.getElementById('modalSandTitle');
-            const body = document.getElementById('modalSandBody');
-
-            title.textContent = 'Echo 外出拜访详情 (2026年1-2月)';
-
-            let content = '<div class="mb-4 text-sm text-slate-400">共27次拜访，涉及20家客户</div>';
-            content += '<div class="visit-detail-list"><div class="detail-grid" style="grid-template-columns: 80px 100px 60px 80px 1fr;">';
-            content += '<div class="grid-header">日期</div><div class="grid-header">客户</div><div class="grid-header">等级</div><div class="grid-header">城市</div><div class="grid-header">拜访内容</div>';
-
-            echoVisitData.visits.forEach(visit => {
-                const tierColor = {
-                    'A': 'text-red-400',
-                    'B': 'text-orange-400',
-                    'C': 'text-yellow-400',
-                    'D': 'text-blue-400'
-                }[visit.tier];
-
-                const withTag = visit.with ? '<span class="ml-1 text-xs bg-purple-500/20 text-purple-400 px-1 rounded">陪</span>' : '';
-
-                content += `<div class="grid-row text-xs">
-                    <div class="text-slate-400">${visit.date.slice(5)}</div>
-                    <div class="font-bold text-white">${visit.company}${withTag}</div>
-                    <div class="${tierColor} font-bold">${visit.tier}</div>
-                    <div class="text-slate-400">${visit.city}</div>
-                    <div class="text-slate-300 truncate" title="${visit.contact} ${visit.title}">${visit.contact} ${visit.title}</div>
-                </div>`;
-            });
-
-            content += '</div></div>';
-
-            content += `<div class="mt-6 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
-                <div class="text-sm font-bold text-white mb-2">客户结构分析</div>
-                <div class="text-xs text-slate-400 space-y-1">
-                    <div>• A类客户12次(44%)，重点：艾力斯(5次)、贺维斯特(4次)、灵北(2次)</div>
-                    <div>• B类客户2次(7%)，赛默飞、天机济世，需加强B类客户开发</div>
-                    <div>• C类客户13次(48%)，多为新增客户线索和新公司拓展</div>
-                    <div>• Andrea陪访4次，重点客户协同策略有效</div>
-                </div>
-            </div>`;
-
-            body.innerHTML = content;
-            modal.classList.add('active');
-        }
-
         // 显示David外出拜访详情（新增）
         function showDavidVisitDetails() {
             const modal = document.getElementById('modalSand');
@@ -2869,20 +2622,6 @@
                 }, 100);
             }
 
-            if (viewName === 'cathy') {
-                setTimeout(() => {
-                    initCathyTierChart();
-                    calculateWeekTotals('cathy');
-                }, 100);
-            }
-
-            if (viewName === 'echo') {
-                setTimeout(() => {
-                    initEchoTierChart();
-                    calculateWeekTotals('echo');
-                }, 100);
-            }
-
             if (['cathy', 'echo'].includes(viewName)) {
                 calculateWeekTotals(viewName);
             }
@@ -2917,35 +2656,55 @@
             toast._timer = setTimeout(() => { toast.style.opacity = '0'; }, 2500);
         }
 
-        // Firebase 初始化（实时多人同步）
-        function initFirebase() {
-            const firebaseConfig = {
-                databaseURL: "https://war2026-a4ad1-default-rtdb.asia-southeast1.firebasedatabase.app"
-            };
-
+        // Firebase V9 实时同步初始化
+        async function initFirebase() {
             try {
-                app = firebase.initializeApp(firebaseConfig);
-                database = firebase.database();
-                dataRef = database.ref('dashboard/sales6');
+                // 等待Firebase模块加载
+                await new Promise((resolve) => {
+                    const check = setInterval(() => {
+                        if (window.firebaseDB) {
+                            clearInterval(check);
+                            resolve();
+                        }
+                    }, 100);
+                });
 
-                const connRef = database.ref('.info/connected');
-                const presenceRef = database.ref('presence/' + Date.now());
-                connRef.on('value', snap => {
-                    if (snap.val()) {
-                        presenceRef.onDisconnect().remove();
-                        presenceRef.set(true);
+                const { getDatabase, ref, onValue, update, onDisconnect } = await import("https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js");
+
+                const db = window.firebaseDB;
+                dataRef = ref(db, 'dashboard/sales6');
+
+                // 在线状态检测
+                const connectedRef = ref(db, '.info/connected');
+                onValue(connectedRef, (snap) => {
+                    const statusEl = document.getElementById('connectionStatus');
+                    if (snap.val() === true) {
+                        // 设置在线状态
+                        const presenceRef = ref(db, 'presence/' + Date.now());
+                        onDisconnect(presenceRef).remove();
+                        update(presenceRef, { online: true, timestamp: Date.now() });
+
+                        statusEl.innerHTML = '<i class="fas fa-wifi text-green-400"></i><span class="text-green-400 ml-1">实时同步中</span><span class="text-green-300 ml-1">· <span id="onlineCount">1</span>人在线</span>';
+                        statusEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-green-500/20 text-green-400 border border-green-500/30 flex items-center gap-2 shrink-0';
+
+                        // 监听在线人数
+                        onValue(ref(db, 'presence'), (snap) => {
+                            const count = snap.size || Object.keys(snap.val() || {}).length || 1;
+                            const el = document.getElementById('onlineCount');
+                            if (el) el.textContent = count;
+                        });
+                    } else {
+                        statusEl.innerHTML = '<i class="fas fa-exclamation-circle text-yellow-400"></i><span class="text-yellow-400 ml-1">离线模式</span>';
+                        statusEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 flex items-center gap-2 shrink-0';
                     }
                 });
-                database.ref('presence').on('value', snap => {
-                    const count = snap.numChildren();
-                    const el = document.getElementById('onlineCount');
-                    if (el) el.textContent = count;
-                });
 
+                // 主数据监听（实时同步）
                 let firstLoad = true;
-                dataRef.on('value', (snapshot) => {
+                onValue(dataRef, (snapshot) => {
                     const data = snapshot.val();
                     if (data) {
+                        // 合并二月数据
                         if (data.february) {
                             ['david','cathy','echo'].forEach(p => {
                                 if (data.february[p]) {
@@ -2954,6 +2713,8 @@
                                 }
                             });
                         }
+
+                        // 合并其他数据
                         const { february, okr, ...rest } = data;
                         Object.assign(currentData, rest);
                         if (data.okr) currentData.okr = { ...currentData.okr, ...data.okr };
@@ -2961,21 +2722,24 @@
                         updateDashboard();
                         refreshAllCells();
 
-                        const statusEl = document.getElementById('connectionStatus');
-                        statusEl.innerHTML = '<i class="fas fa-wifi text-green-400"></i><span class="text-green-400 ml-1">实时同步</span><span class="text-green-300 ml-1">· <span id="onlineCount">1</span>人在线</span>';
-                        statusEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-green-500/20 text-green-400 border border-green-500/30 flex items-center gap-2 shrink-0';
-
-                        if (!firstLoad) showToast('✓ 数据已更新');
+                        if (!firstLoad) {
+                            showToast('✓ 数据已实时同步', '#22c55e');
+                        }
                         firstLoad = false;
                     }
                     calculateWeekTotals('david');
                     calculateWeekTotals('cathy');
                     calculateWeekTotals('echo');
+                }, (error) => {
+                    console.error('Firebase监听错误:', error);
+                    document.getElementById('connectionStatus').innerHTML = 
+                        '<i class="fas fa-exclamation-circle text-red-400"></i><span class="text-red-400 ml-1">连接失败</span>';
                 });
+
             } catch (error) {
-                console.error('Firebase错误:', error);
-                document.getElementById('connectionStatus').innerHTML =
-                    '<i class="fas fa-exclamation-circle text-red-400"></i><span class="text-red-400 ml-1">离线模式</span>';
+                console.error('Firebase初始化错误:', error);
+                document.getElementById('connectionStatus').innerHTML = 
+                    '<i class="fas fa-exclamation-circle text-red-400"></i><span class="text-red-400 ml-1">初始化失败</span>';
             }
         }
 
@@ -3118,8 +2882,8 @@
             }
         }
 
-        // 编辑周数据
-        function editWeekData(element) {
+        // 编辑周数据（V9实时同步）
+        async function editWeekData(element) {
             const currentValue = element.textContent.trim() === '-' ? '' : element.textContent.trim();
             const newValue = prompt('请输入数值（留空清除）:', currentValue);
 
@@ -3128,16 +2892,27 @@
                 element.textContent = (numVal === 0) ? '-' : numVal;
 
                 const person = element.getAttribute('data-person');
-                const item   = element.getAttribute('data-item');
-                const week   = element.getAttribute('data-week');
+                const item = element.getAttribute('data-item');
+                const week = element.getAttribute('data-week');
 
                 if (currentData.february?.[person]?.[item]) {
                     currentData.february[person][item][week] = numVal;
                     calculateWeekTotals(person);
-                    if (dataRef) {
-                        dataRef.child('february').child(person).child(item).child(week).set(numVal)
-                            .then(() => showToast('✓ 已同步给所有人'))
-                            .catch(() => showToast('⚠ 同步失败，请重试', '#ef4444'));
+
+                    // 实时推送到Firebase V9
+                    if (window.firebaseDB) {
+                        try {
+                            const { update, ref } = await import("https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js");
+                            const path = `february/${person}/${item}/${week}`;
+                            await update(ref(window.firebaseDB, 'dashboard/sales6/' + path), { 
+                                value: numVal,
+                                updatedAt: new Date().toISOString()
+                            });
+                            showToast('✓ 已实时同步给所有人', '#22c55e');
+                        } catch (err) {
+                            console.error('同步失败:', err);
+                            showToast('⚠ 同步失败，请检查网络', '#ef4444');
+                        }
                     }
                 }
             }
@@ -3189,44 +2964,66 @@
             }
         }
 
-        // 手动触发全量同步
-        function saveWeekData(person) {
-            if (dataRef) {
-                dataRef.child('february').child(person).set(currentData.february[person])
-                    .then(() => showToast('✓ ' + person + ' 全量数据已同步'))
-                    .catch(err => showToast('⚠ 同步失败: ' + err, '#ef4444'));
-            } else {
+        // 手动触发全量同步（V9版）
+        async function saveWeekData(person) {
+            if (!window.firebaseDB) {
                 showToast('⚠ 当前离线，无法同步', '#f59e0b');
+                return;
+            }
+
+            try {
+                const { set, ref } = await import("https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js");
+                await set(ref(window.firebaseDB, 'dashboard/sales6/february/' + person), currentData.february[person]);
+                showToast('✓ ' + person + ' 全量数据已同步', '#22c55e');
+            } catch (err) {
+                showToast('⚠ 同步失败: ' + err.message, '#ef4444');
             }
         }
 
-        // 编辑主看板数据
-        function editMainData(field) {
+        // 编辑主看板数据（V9实时同步）
+        async function editMainData(field) {
             const value = currentData[field];
             const newValue = prompt('更新数值:', value);
             if (newValue !== null && !isNaN(newValue)) {
-                currentData[field] = parseFloat(newValue);
+                const numVal = parseFloat(newValue);
+                currentData[field] = numVal;
                 currentData.lastUpdate = new Date().toISOString();
                 updateDashboard();
-                if (dataRef) {
-                    dataRef.child(field).set(parseFloat(newValue));
-                    dataRef.child('lastUpdate').set(currentData.lastUpdate);
-                    showToast('✓ 已同步给所有人');
+
+                if (window.firebaseDB) {
+                    try {
+                        const { update, ref } = await import("https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js");
+                        await update(ref(window.firebaseDB, 'dashboard/sales6'), {
+                            [field]: numVal,
+                            lastUpdate: currentData.lastUpdate
+                        });
+                        showToast('✓ 已实时同步给所有人', '#22c55e');
+                    } catch (err) {
+                        showToast('⚠ 同步失败', '#ef4444');
+                    }
                 }
             }
         }
 
-        // 编辑个人总业绩
-        function editPersonData(person, field, current) {
+        // 编辑个人总业绩（V9实时同步）
+        async function editPersonData(person, field, current) {
             const newValue = prompt('更新当前业绩(万):', current);
             if (newValue !== null && !isNaN(newValue)) {
                 const key = person + 'Current';
                 currentData[key] = parseFloat(newValue);
                 currentData.lastUpdate = new Date().toISOString();
-                if (dataRef) {
-                    dataRef.child(key).set(parseFloat(newValue));
-                    dataRef.child('lastUpdate').set(currentData.lastUpdate);
-                    showToast('✓ 业绩数据已同步');
+
+                if (window.firebaseDB) {
+                    try {
+                        const { update, ref } = await import("https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js");
+                        await update(ref(window.firebaseDB, 'dashboard/sales6'), {
+                            [key]: parseFloat(newValue),
+                            lastUpdate: currentData.lastUpdate
+                        });
+                        showToast('✓ 业绩数据已同步', '#22c55e');
+                    } catch (err) {
+                        showToast('⚠ 同步失败', '#ef4444');
+                    }
                 }
                 location.reload();
             }
@@ -3299,7 +3096,188 @@
     </div>
 
     <script>
-    function showHostingInfo() {
+    
+        // Echo外出拜访数据
+        const echoVisitData = {
+            tiers: {
+                A: { count: 4, color: '#ef4444', label: 'A类', percentage: 56 },
+                B: { count: 0, color: '#f97316', label: 'B类', percentage: 0 },
+                C: { count: 6, color: '#eab308', label: 'C类', percentage: 44 },
+                D: { count: 0, color: '#3b82f6', label: 'D类', percentage: 0 }
+            },
+            visits: [
+                {date: '2026-01-06', company: '贺维斯特', tier: 'A', city: '上海', contact: '芭比', title: 'BD经理', note: '常规拜访维护'},
+                {date: '2026-01-06', company: '艾力斯', tier: 'A', city: '上海', contact: '黄老师', title: '医学', note: '医学部门对接'},
+                {date: '2026-01-09', company: '谊安医疗', tier: 'C', city: '上海', contact: '采购研发用户', title: '经理', note: '采购需求对接'},
+                {date: '2026-01-15', company: '擎科', tier: 'C', city: '上海', contact: '许老师', title: 'IT经理', note: 'IT系统相关'},
+                {date: '2026-01-15', company: '赛诺微', tier: 'C', city: '北京', contact: '赵老师', title: '注册经理', note: '注册业务沟通'},
+                {date: '2026-01-15', company: '艾力斯', tier: 'A', city: '北京', contact: '曹胜男', title: 'PM', note: '项目管理对接', with: 'Andrea'},
+                {date: '2026-01-15', company: '北京纽创', tier: 'C', city: '北京', contact: 'Sally', title: '负责人', note: '新客户拓展', with: 'Andrea'},
+                {date: '2026-01-15', company: '灵北', tier: 'A', city: '北京', contact: '赵晓宇', title: '注册经理', note: '注册业务推进', with: 'Andrea'},
+                {date: '2026-01-15', company: '贺维斯特', tier: 'A', city: '北京', contact: '李老师', title: '注册经理', note: '注册部门拜访'},
+                {date: '2026-01-16', company: '悦康', tier: 'C', city: '北京', contact: '赵静', title: '项目经理', note: '项目合作洽谈'},
+                {date: '2026-01-16', company: '灵北', tier: 'A', city: '北京', contact: 'Irene', title: '注册经理', note: '深度关系维护'},
+                {date: '2026-01-16', company: '谊安医疗', tier: 'C', city: '北京', contact: '贺海琴', title: '研发经理', note: '研发需求对接'},
+                {date: '2026-01-16', company: '步长药业', tier: 'A', city: '北京', contact: '商博', title: '研究院副院长', note: '高层战略对接', with: 'Andrea'},
+                {date: '2026-01-22', company: '科志康', tier: 'C', city: '上海', contact: '高邈', title: '商务经理', note: '商务合作洽谈'},
+                {date: '2026-01-28', company: '贺维斯特', tier: 'A', city: '上海', contact: 'Yating', title: 'RA经理', note: 'RA部门维护'},
+                {date: '2026-01-30', company: '艾力斯', tier: 'A', city: '上海', contact: '黄老师/Taylor', title: '经理', note: '节前关系维护'}
+            ]
+        };
+
+        let echoTierChart;
+
+        // 初始化Echo客户分类图表
+        function initEchoTierChart() {
+            const ctx = document.getElementById('echoTierChart');
+            if (!ctx) return;
+            if (echoTierChart) echoTierChart.destroy();
+
+            echoTierChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['A类(56%)', 'C类(44%)'],
+                    datasets: [{
+                        data: [9, 7],
+                        backgroundColor: ['#ef4444', '#eab308'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#94a3b8', padding: 10, font: { size: 11 } }
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+        }
+
+        // 显示Echo外出拜访详情
+        function showEchoVisitDetails() {
+            const modal = document.getElementById('modalSand');
+            const title = document.getElementById('modalSandTitle');
+            const body = document.getElementById('modalSandBody');
+            title.textContent = 'Echo 外出拜访详情 (2026年1月)';
+            let content = '<div class="mb-4 text-sm text-slate-400">共16次拜访，涉及10家客户</div>';
+            content += '<div class="visit-detail-list"><div class="detail-grid" style="grid-template-columns: 80px 100px 60px 80px 1fr;">';
+            content += '<div class="grid-header">日期</div><div class="grid-header">客户</div><div class="grid-header">等级</div><div class="grid-header">城市</div><div class="grid-header">拜访对象及内容</div>';
+            echoVisitData.visits.forEach(visit => {
+                const tierColor = {'A': 'text-red-400', 'B': 'text-orange-400', 'C': 'text-yellow-400', 'D': 'text-blue-400'}[visit.tier];
+                const withTag = visit.with ? '<span class="ml-1 text-xs bg-purple-500/20 text-purple-400 px-1 rounded">陪</span>' : '';
+                content += `<div class="grid-row text-xs"><div class="text-slate-400">${visit.date.slice(5)}</div><div class="font-bold text-white">${visit.company}${withTag}</div><div class="${tierColor} font-bold">${visit.tier}</div><div class="text-slate-400">${visit.city}</div><div class="text-slate-300"><span class="text-blue-400">${visit.contact}</span> ${visit.title}<div class="text-slate-500 text-[10px] mt-0.5">${visit.note}</div></div></div>`;
+            });
+            content += '</div></div>';
+            content += `<div class="mt-6 p-4 bg-slate-800/50 rounded-lg border border-slate-700"><div class="text-sm font-bold text-white mb-2">客户结构分析</div><div class="text-xs text-slate-400 space-y-1"><div>• A类客户4家（贺维斯特3次、艾力斯3次、灵北2次、步长药业1次），占比56%，重点维护</div><div>• C类客户6家（谊安医疗2次、其他各1次），占比44%，筛选升级潜力</div><div>• 北京区域9次（56%），上海区域7次（44%），双中心布局</div><div>• Andrea陪访4次（艾力斯PM、纽创、灵北、步长），重点客户协同攻坚</div></div></div>`;
+            body.innerHTML = content;
+            modal.classList.add('active');
+        }
+
+        
+        
+        // Cathy外出拜访数据
+        const cathyVisitData = {
+            tiers: {
+                A: { count: 10, visits: 17, color: '#ef4444', label: 'A类', percentage: 53 },
+                B: { count: 7, visits: 7, color: '#f97316', label: 'B类', percentage: 22 },
+                C: { count: 8, visits: 8, color: '#eab308', label: 'C类', percentage: 25 }
+            },
+            visits: [
+                {date: '2026-01-08', company: '翰森', tier: 'A', city: '上海', contact: '解老师', note: '目标表客户'},
+                {date: '2026-01-08', company: '华海天衡', tier: 'C', city: '上海', contact: '魏老师', note: '新客户-非目标表'},
+                {date: '2026-01-08', company: '凌意生物', tier: 'B', city: '上海', contact: '陈老师', note: '新客户-非目标表'},
+                {date: '2026-01-09', company: '恒瑞', tier: 'A', city: '上海', contact: '冯总', note: '目标表客户'},
+                {date: '2026-01-11', company: '翰森', tier: 'A', city: '上海', contact: '李老师', note: '非目标表客户'},
+                {date: '2026-01-13', company: '绿叶', tier: 'B', city: '山东', contact: '谢，姜，郭', note: '目标表客户', with: '张杨'},
+                {date: '2026-01-14', company: '齐鲁', tier: 'A', city: '山东', contact: '冯，王', note: '目标表客户', with: '张杨'},
+                {date: '2026-01-15', company: '爱美客', tier: 'B', city: '北京', contact: '赵老师', note: '目标表客户', with: '张杨'},
+                {date: '2026-01-15', company: '元思生肽', tier: 'C', city: '北京', contact: '张总', note: '新客户-非目标表'},
+                {date: '2026-01-15', company: '君信', tier: 'A', city: '北京', contact: '代总', note: '目标表客户'},
+                {date: '2026-01-15', company: '正大创新', tier: 'C', city: '北京', contact: '易老师', note: '非目标表客户'},
+                {date: '2026-01-16', company: '优锐', tier: 'B', city: '北京', contact: 'Cathy,Rosa', note: '目标表客户', with: '张杨'},
+                {date: '2026-01-16', company: '齐鲁', tier: 'A', city: '北京', contact: '程老师', note: '目标表客户'},
+                {date: '2026-01-16', company: '复星', tier: 'A', city: '北京', contact: '付老师', note: '目标表客户'},
+                {date: '2026-01-16', company: '齐鲁集团', tier: 'A', city: '北京', contact: '冯经理', note: '非目标表客户', with: '张杨'},
+                {date: '2026-01-19', company: '亚盛', tier: 'B', city: '泰州', contact: 'lizzy', note: '目标表客户', with: '张杨'},
+                {date: '2026-01-19', company: '泰康/迈威', tier: 'A', city: '泰州', contact: '刘经理', note: '目标表客户', with: '张杨'},
+                {date: '2026-01-19', company: '迈博太科', tier: 'C', city: '泰州', contact: '蒋老师', note: '非目标表客户', with: '张杨'},
+                {date: '2026-01-23', company: '东宝', tier: 'B', city: '泰州', contact: 'Jessie', note: '目标表客户'},
+                {date: '2026-02-03', company: '翰森', tier: 'A', city: '上海', contact: '曹老师', note: '目标表客户'},
+                {date: '2026-02-03', company: '和径', tier: 'C', city: '上海', contact: '曾总', note: '非目标表客户'},
+                {date: '2026-02-04', company: '亚盛', tier: 'A', city: '苏州', contact: '崔总', note: '目标表客户'},
+                {date: '2026-02-04', company: '艾博', tier: 'C', city: '苏州', contact: 'linda', note: '非目标表客户'},
+                {date: '2026-02-04', company: '普方', tier: 'B', city: '苏州', contact: 'mary', note: '非目标表客户'},
+                {date: '2026-02-05', company: '翰森', tier: 'A', city: '上海', contact: '尹经理', note: '目标表客户'},
+                {date: '2026-02-05', company: '齐鲁', tier: 'A', city: '上海', contact: '闫经理', note: '目标表客户'},
+                {date: '2026-02-05', company: 'CSI临床试验公司', tier: 'C', city: '上海', contact: '老板', note: '非目标表客户'},
+                {date: '2026-02-06', company: '迈威', tier: 'A', city: '上海', contact: '马博', note: '目标表客户'},
+                {date: '2026-02-06', company: '齐鲁', tier: 'A', city: '上海', contact: '周老师', note: '目标表客户'},
+                {date: '2026-02-06', company: '亚盛', tier: 'A', city: '上海', contact: '杨经理', note: '目标表客户'},
+                {date: '2026-02-06', company: '复红康合', tier: 'A', city: '上海', contact: '陈老师', note: '目标表客户'},
+                {date: '2026-02-06', company: '我武', tier: 'C', city: '上海', contact: '李总', note: '非目标表客户'}
+            ]
+        };
+
+        let cathyTierChart;
+
+        // 初始化Cathy客户分类图表
+        function initCathyTierChart() {
+            const ctx = document.getElementById('cathyTierChart');
+            if (!ctx) return;
+            if (cathyTierChart) cathyTierChart.destroy();
+
+            cathyTierChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['A类(53%)', 'B类(22%)', 'C类(25%)'],
+                    datasets: [{
+                        data: [17, 7, 8],
+                        backgroundColor: ['#ef4444', '#f97316', '#eab308'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#94a3b8', padding: 10, font: { size: 11 } }
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+        }
+
+        // 显示Cathy外出拜访详情
+        function showCathyVisitDetails() {
+            const modal = document.getElementById('modalSand');
+            const title = document.getElementById('modalSandTitle');
+            const body = document.getElementById('modalSandBody');
+            title.textContent = 'Cathy 外出拜访详情 (2026年1-2月)';
+            let content = '<div class="mb-4 text-sm text-slate-400">共32次拜访，涉及24家客户，其中目标表客户20次</div>';
+            content += '<div class="visit-detail-list"><div class="detail-grid" style="grid-template-columns: 80px 100px 60px 80px 1fr;">';
+            content += '<div class="grid-header">日期</div><div class="grid-header">客户</div><div class="grid-header">等级</div><div class="grid-header">城市</div><div class="grid-header">拜访对象及内容</div>';
+            cathyVisitData.visits.forEach(visit => {
+                const tierColor = {'A': 'text-red-400', 'B': 'text-orange-400', 'C': 'text-yellow-400'}[visit.tier];
+                const withTag = visit.with ? '<span class="ml-1 text-xs bg-purple-500/20 text-purple-400 px-1 rounded">陪</span>' : '';
+                const targetTag = visit.note.includes('目标表') ? '<span class="ml-1 text-xs bg-green-500/20 text-green-400 px-1 rounded">目</span>' : '';
+                content += `<div class="grid-row text-xs"><div class="text-slate-400">${visit.date.slice(5)}</div><div class="font-bold text-white">${visit.company}${withTag}${targetTag}</div><div class="${tierColor} font-bold">${visit.tier}</div><div class="text-slate-400">${visit.city}</div><div class="text-slate-300"><span class="text-blue-400">${visit.contact}</span><div class="text-slate-500 text-[10px] mt-0.5">${visit.note}</div></div></div>`;
+            });
+            content += '</div></div>';
+            content += `<div class="mt-6 p-4 bg-slate-800/50 rounded-lg border border-slate-700"><div class="text-sm font-bold text-white mb-2">客户结构分析</div><div class="text-xs text-slate-400 space-y-1"><div>• A类客户10家17次拜访（53%）：翰森(4次)、齐鲁(4次)为核心，恒瑞、复星、迈威等为重点</div><div>• B类客户7家7次拜访（22%）：亚盛(3次)升级为A类潜力，绿叶、爱美客、东宝等为重点项目</div><div>• C类客户8家8次拜访（25%）：新客户拓展占50%，需筛选升级潜力</div><div>• 张杨陪访8次（25%）：山东、北京、泰州跨区域重点客户协同攻坚</div><div>• 区域布局：上海大本营(47%)、北京(25%)、泰州(12%)、苏州(9%)、山东(6%)</div></div></div>`;
+            body.innerHTML = content;
+            modal.classList.add('active');
+        }
+
+        function showHostingInfo() {
         document.getElementById('hostingModal').style.display = 'flex';
     }
     </script>
